@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package users;
+option go_package="./users";
+service Users {
+  rpc videoList(videoListRequest) returns(videoListResponse);
+  rpc AddVideo(AddVideoRequest) returns(AddVideoResponse);
+  rpc videoMessageList(videoMessageListRequest) returns(videoMessageListResponse);
+  rpc UserList(UserListRequest) returns(UserListResponse);
+}
+message UserListRequest {
+  int64 id = 1;
+}
+
+message UserListResponse {
+  repeated UserList list = 1;
+}
+message UserList {
+  string username =1;
+  string image = 2;
+  int64 id =3;
+  string title =4;
+  string url = 5;
+  string content =6;
+  int64 types = 7;
+  int64 status =8;
+}
+message videoMessageListRequest {
+ int64 page =1;
+ int64 size =2;
+}
+
+message videoMessageListResponse {
+  repeated videoList list = 1;
+}
+message AddVideoRequest {
+  string title = 1;
+  string url = 2;
+  string content = 3;
+  int64 types = 4;
+  int64 status = 5;
+}
+
+message AddVideoResponse {
+
+  bool success = 1;
+}
+
+message videoListRequest {
+  int64 id = 1;
+  string title = 2;
+  string content = 4;
+  int64 types = 5;
+}
+
+message videoListResponse {
+  repeated videoList list = 1;
+}
+
+message videoList {
+  int64 id = 1;
+  string title = 2;
+  string url = 3;
+  string content = 4;
+  int64 types = 5;
+  int64 status = 6;
+}
+

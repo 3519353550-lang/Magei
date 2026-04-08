@@ -1,0 +1,64 @@
+syntax = "v1"
+
+info (
+	author: "sijiashuai"
+	email:  "3519353550@qq.com"
+)
+
+type Response {
+	data interface{} `json:"data"`
+	msg  string      `json:"msg"`
+	code int64       `json:"code"`
+}
+
+type UploadVideoRequest {}
+
+type AddVideoRequest {
+	title   string `json:"title"`
+	url     string `json:"url"`
+	content string `json:"content"`
+	types   int64  `json:"types"`
+	status  int64  `json:"status"`
+}
+
+type VideoListRequest {
+	title   string `json:"title"`
+	id      int64  `json:"id"`
+	content string `json:"content"`
+	types   int64  `json:"types"`
+}
+
+type VideoMessageListRequest {
+	page int64 `json:"page"`
+	size int64 `json:"size"`
+}
+
+type UserListRequest {
+	id int64 `json:"id"`
+}
+
+service api {
+	@handler UserList // TODO: set handler name and delete this comment
+	post /userList (UserListRequest) returns (Response)
+
+	@handler VideoMessageList // TODO: set handler name and delete this comment
+	post /videoMessageList (VideoMessageListRequest) returns (Response)
+
+	@handler VideoList // TODO: set handler name and delete this comment
+	post /videoList (VideoListRequest) returns (Response)
+
+	@handler UploadVideo // TODO: set handler name and delete this comment
+	post /uploadVideo (UploadVideoRequest) returns (Response)
+
+	@handler AddVideo // TODO: set handler name and delete this comment
+	post /addVideo (AddVideoRequest) returns (Response)
+}
+
+@server (
+	middleware: AuthType
+)
+service api {
+	@handler CreateUser // TODO: set handler name and delete this comment
+	post /users/create (Response)
+}
+
